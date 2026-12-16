@@ -1,10 +1,12 @@
 
 const mysql = require("mysql2");
+const fs = require("fs");
+
 require("dotenv").config();
 
-const ca = process.env.DB_CA_CERT
-    ? process.env.DB_CA_CERT.replace(/\\n/g, "\n")
-    : undefined;
+// Leer certificado guardado en Render
+const rutaCertificado = "/etc/secrets/ca.pem";
+const ca = fs.readFileSync(rutaCertificado, "utf8");
 
 const conexion = mysql.createConnection({
     host: process.env.DB_HOST,
