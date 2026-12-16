@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 
 function Articulos() {
+  const API = import.meta.env.VITE_API_URL;
+
   const [articulos, setArticulos] = useState([]);
   const [fabricantes, setFabricantes] = useState([]);
 
@@ -16,8 +18,6 @@ function Articulos() {
 
   const [cargando, setCargando] = useState(true);
   const [buscarId, setBuscarId] = useState("");
-
-  const API = "http://localhost:3001/api";
 
   // CARGAR ARTICULOS Y FABRICANTES
   const cargarDatos = async () => {

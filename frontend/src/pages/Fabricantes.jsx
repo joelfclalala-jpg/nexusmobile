@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 
 function Fabricantes() {
+  const API = import.meta.env.VITE_API_URL;
+
   const [fabricantes, setFabricantes] = useState([]);
   const [nombre, setNombre] = useState("");
   const [pais, setPais] = useState("");
@@ -10,13 +12,12 @@ function Fabricantes() {
   const [cargando, setCargando] = useState(true);
   const [buscarId, setBuscarId] = useState("");
 
+  // CARGAR FABRICANTES
   const cargarFabricantes = async () => {
     try {
       setCargando(true);
 
-      const respuesta = await fetch(
-        "http://localhost:3001/api/fabricantes"
-      );
+      const respuesta = await fetch(`${API}/fabricantes`);
 
       if (!respuesta.ok) {
         throw new Error("No se pudieron cargar los fabricantes");
@@ -56,8 +57,8 @@ function Fabricantes() {
 
     try {
       const url = idEditar
-        ? `http://localhost:3001/api/fabricantes/${idEditar}`
-        : "http://localhost:3001/api/fabricantes";
+        ? `${API}/fabricantes/${idEditar}`
+        : `${API}/fabricantes`;
 
       const respuesta = await fetch(url, {
         method: idEditar ? "PUT" : "POST",
@@ -130,7 +131,7 @@ function Fabricantes() {
 
     try {
       const respuesta = await fetch(
-        `http://localhost:3001/api/fabricantes/${id}`,
+        `${API}/fabricantes/${id}`,
         { method: "DELETE" }
       );
 
